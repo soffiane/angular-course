@@ -1,21 +1,28 @@
-<div class="top-menu">
+<div class="salmon-theme">
+<div highlighted class="top-menu">
 
     <img class="logo"
          src="https://angular-academy.s3.amazonaws.com/main-logo/main-page-logo-small-hat.png">
 
 </div>
 
+<div class="course-card">
+    Test card
+</div>
 
 
-<div class="courses" *ngIf="courses[0] as course">
+<ng-template  [ngIf]="courses[0]" let-course>
 
-    <course-card
+<div class="courses">
+
+    <course-card highlighted #highLighter="hl"
+            (toggleHighlight)="onToggle($event)"
             (courseSelected)="onCourseSelected($event)"
                  [course]="course">
 
-        <course-image [src]="course.iconUrl"></course-image>
+        <course-image [src]="course.iconUrl" *ngxUnless="!course.iconUrl"></course-image>
 
-        <div class="course-description">
+        <div class="course-description" (dblclick)="highLighter.toggle()">
             {{ course.longDescription }}
         </div>
 
@@ -23,5 +30,8 @@
 
 
 </div>
+</ng-template>
 
+
+</div>
 
