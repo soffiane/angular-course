@@ -1,0 +1,67 @@
+ <ng-container *ngIf="course">
+
+        <div class="course-card" [ngClass]="cardClasses()">
+
+        <div class="course-title" [ngStyle]="{'text-decoration':'underline'}">
+          {{index}}   {{course.description}}
+        </div>
+
+       <!-- @if(course.iconUrl){
+              <img width="300" src={{course.iconUrl}}>
+        } @else {
+            <h2>No image available ! </h2>
+        } -->
+        <!-- <img width="300" *ngIf="course.iconUrl; else noImage" [src]="course.iconUrl"> -->
+         <ng-content select="course-image" *ngIf="course.iconUrl; else noImage"></ng-content>
+
+        <ng-content select=".course-description"></ng-content>
+
+        <!-- noImage est l'id de reference vers ce ng-template  
+         ce template n'est pas rendu si pas appelé
+         on peut creer des variables dans le template via la syntaxe let-variableName (camelCase)
+         on recupere le nom de la variable de l'objet context -->
+        <ng-template #noImage>
+
+            <ng-container *ngTemplateOutlet="noImageTpl; context:{description: course.description}"></ng-container>
+            
+        </ng-template>
+        
+
+        <div class="course-category" >
+            <ng-container [ngSwitch]="course.category">
+                <ng-container *ngSwitchCase="'BEGINNER'">
+                    <div class="category" >Beginner</div>
+                </ng-container>
+                <ng-container *ngSwitchCase="'INTERMEDIATE'">
+                    <div class="category" >Intermediate</div>
+                </ng-container>
+                <ng-container *ngSwitchCase="'ADVANCED'">
+                    <div class="category" >Advanced</div>
+                </ng-container>
+                <ng-container *ngSwitchDefault>
+                    <div class="category" >Unknwon</div>
+                </ng-container>        
+            </ng-container>
+            
+            <!--@switch (course.category) {
+                @case("BEGINNER"){
+                    <div class="category">Beginner</div>
+                }
+                @case("INTERMEDIATE"){
+                    <div class="category">Intermediate</div>
+                }
+                @case("ADVANCED"){
+                    <div class="category">Advanced</div>
+                }
+                @default {
+                    <div class="category">Unknown</div>
+                }
+        }-->
+
+        </div>
+        
+
+        <!-- quand on va cliquer ici, on va appeler la methode dans le composant qui va declencher un EventEmitter-->
+        <button (click)="onCourseViewed()">View Course</button>
+        </div>
+ </ng-container>

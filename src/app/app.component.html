@@ -4,23 +4,77 @@
          src="https://angular-academy.s3.amazonaws.com/main-logo/main-page-logo-small-hat.png">
 
 </div>
+<!-- 
+<div class="demo">
+   <div>{{startDate | date: 'dd-MM-yyyy'}}</div>
+   <div>{{title | titlecase}}</div>
+   <div>{{price | currency : 'GBP'}}</div> 
+   <div>{{rate | percent}}</div> 
+</div>
 
+{{ courses | json }}
 
-<div class="courses">
+<div *ngFor="let pair of course | keyvalue">
+   {{pair.key}} {{pair.value}}
+</div>
+-->
+<div class="courses" #container>
+   <!-- [class.isFirst] permet d'appliquer le style css isFirst si first est true, idem pour last -->
+  @for(course of courses;track course.id;  let count = $count; let first = $first; let last=$last; let even = $even; let odd = $odd){
+      <h1>Count: {{count}}</h1>
 
-    <div class="course-card">
+   <ng-template #noImage let-courseName="description">
+      <p class="warn">{{courseName}} has not image yet</p>
+      <img src="/assets/empty-image.png">
+   </ng-template>
 
-        <div class="course-title">
-            Angular Core Deep Dive
+      <course-card [course]="course" 
+      [index]="$index" 
+      [class.is-first]="first"
+      [class.is-last]="last"
+      [class.is-even]="even"
+      [class.is-odd]="odd"
+      (myCustomEvent)="onCourseSelected($event)"
+      [noImageTpl]="noImage">
+            <course-image [src]="course.iconUrl"></course-image>
+         <div class="course-description">
+           {{course.longDescription}}
         </div>
-        <img width="300" alt="Angular Logo"
-             src="https://s3-us-west-1.amazonaws.com/angular-university/course-images/angular-core-in-depth-small.png">
+        Edit description : <textarea></textarea>
+      </course-card>
+   }
+   @empty {
+      <h1>No courses found</h1>
+   }
 
-        <div class="course-description">
-            A detailed walk-through of the most important part of Angular - the Core and Common modules.
-        </div>
+   <!-- la methode declenchée par l'evenement click va, a la fois, appeler la methode du composant APP mais aussi celle du composant course-card avec cette syntaxe-->
+    <!-- on peut aussi creer nos propres customEvent, pour ca il faut implementer un EventEmitter-->
+   <!-- <course-card (myCustomEvent)="onCourseSelected($event)" [course]="coreCourse"></course-card>
 
-    </div>
+   <course-card (myCustomEvent)="onCourseSelected($event)" [course]="rxjsCourse"></course-card>
+
+   <course-card (myCustomEvent)="onCourseSelected($event)" [course]="ngrxCourse"></course-card>-->
+
+ <!--  <div *ngFor="let course of courses">
+      <course-card (myCustomEvent)="onCourseSelected($event)" [course]="course"></course-card>
+   </div> 
+
+   ou encore
+
+   <course-card *ngFor="let course of courses;index as i; first as isFirst; last as isLast; even as isEven; odd as isOdd"
+   [class.is-first]="isFirst"
+   [class.is-last]="isLast"
+   [class.is-even]="isEven"
+      [class.is-odd]="isDdd"
+    (myCustomEvent)="onCourseSelected($event)"
+     [course]="course"
+     [cardIndex]="i+1">
+   </course-card>
+
+   <div *ngIf="courses.length == 0">
+      <h1>No courses found</h1>
+   </div> -->
+  
 
 </div>
 
