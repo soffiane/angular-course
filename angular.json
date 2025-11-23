@@ -7,7 +7,7 @@
       "i18n": {
         "locales": {
           "fr": {
-            "translation": "src/locale/messages.fr.xlf",
+            "translation": "src/app/locale/messages.fr.xlf",
             "baseHref": ""
           }
         }
@@ -82,8 +82,7 @@
               "outputPath": {
                 "base": "dist/angular-course-fr/"
               },
-              "i18nFile": "src/locale/messages.fr.xlf",
-              "i18nLocale": "fr",
+              "localize": ["fr"],
               "i18nMissingTranslation": "ignore"
             }
           }

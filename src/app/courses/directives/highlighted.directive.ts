@@ -1,9 +1,10 @@
-import {Directive, EventEmitter, HostBinding, HostListener, Input, Output} from '@angular/core';
+import {Directive, EventEmitter, Host, HostBinding, HostListener, Input, Output} from '@angular/core';
+import { CoursesService } from '../courses.service';
 
 @Directive({
     selector: '[highlighted]',
     exportAs: 'hl',
-    standalone: false
+    standalone: true
 })
 export class HighlightedDirective {
 
@@ -13,9 +14,9 @@ export class HighlightedDirective {
     @Output()
     toggleHighlight = new EventEmitter();
 
-    constructor() {
+    constructor(@Host() private courseService: CoursesService) {
 
-        console.log('Directive created..');
+        console.log('Directive created..'+ courseService.id);
 
     }
 
