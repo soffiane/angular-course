@@ -7,25 +7,12 @@
 
 <div>
 
-  <div class="demo">
-
-
-      <button (click)="onEditCourse()" i18n>Edit Course</button>
-
-  </div>
 
   <div class="courses">
-
-    <course-card *ngFor="let course of  courses  "
-                 (courseChanged)="save($event)"
-                 type="beginner"
-                 [course]="course">
-
-      <course-image [src]="course.iconUrl"></course-image>
-
-    </course-card>
-
-
+    <!-- on accede a la valeur du signal comme si c'etait une fonction comme un getter-->
+   <div> Counter value : {{counterService.counter()}}</div>
+   <div> Derived value : {{derivedCounter()}}</div>
+   <button (click)="increment()">Increment Counter</button>
   </div>
 
 

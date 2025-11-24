@@ -3,12 +3,14 @@ import {
     Attribute,
     ChangeDetectionStrategy,
     ChangeDetectorRef,
-    Component, DoCheck,
+    Component, computed, DoCheck,
     EventEmitter,
+    input,
     Input, OnChanges,
     OnDestroy,
     OnInit,
-    Output
+    Output,
+    SimpleChanges
 } from '@angular/core';
 import {Course} from '../../model/course';
 import {CoursesService} from '../courses.service';
@@ -24,10 +26,18 @@ import {CommonModule, NgIf} from '@angular/common';
         NgIf
     ]
 })
-export class CourseCardComponent implements  OnInit {
+export class CourseCardComponent implements  OnInit, OnChanges {
 
-    @Input()
-    course: Course;
+    course = input<Course>(null, {
+        alias:"myCourse",
+        transform: (course: Course) => computed(() => course)
+    });
+
+    ngOnChanges(changes: SimpleChanges): void {
+        if (changes['course']) {
+            console.log(`Course Card (${this.type}) - OnChanges Triggered for course id=${this.course().id}`);
+        }
+    }
 
     @Input()
     cardIndex: number;
@@ -35,34 +45,24 @@ export class CourseCardComponent implements  OnInit {
     @Output('courseChanged')
     courseEmitter = new EventEmitter<Course>();
 
-
-
-
     constructor(private coursesService: CoursesService,
                 @Attribute('type') private type: string) {
-
-
     }
 
     ngOnInit() {
-
-
+        computed(() => {
+            console.log(`Course Card (${this.type}) - Change Detection Triggered for course id=${this.course().id}`);
+        });
     }
-
-
 
     onTitleChanged(newTitle: string) {
 
-        this.course.description = newTitle;
+        this.course().description = newTitle;
 
     }
-
 
     onSaveClicked(description: string) {
-
-        this.courseEmitter.emit({...this.course, description});
-
+        this.courseEmitter.emit({...this.course(), description});
     }
-
 
 }
